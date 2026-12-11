@@ -1088,8 +1088,12 @@ async function main(): Promise<void> {
     shortcuts.attach(window)
     window.on('focus', automaticCheck)
     // Closing hides: the page and the Host keep running, and the next show resumes the same document.
+    // Only Windows has a tray to restore a hidden window; on Linux there is no restore entry, so the
+    // close button quits (still going through the before-quit confirmation). macOS keeps the Dock
+    // convention where closing the window leaves the app running.
     window.on('close', (event) => {
       if (quitting || shellInstallerOwnsQuit || sessionEnding) return
+      if (process.platform !== 'win32') return
       event.preventDefault()
       if (updateDialog.isOpen) { updateDialog.focus(); return }
       const hide = (): void => {

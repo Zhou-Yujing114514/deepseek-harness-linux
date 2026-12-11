@@ -102,7 +102,7 @@ AppImage 通过 `electron-updater` 走 AppImage 更新通道，更新描述符�
    node apps/desktop/scripts/plugin-linux-compat.mjs --profile /path/to/profiles/desktop
    ```
 
-   Wayland 下若插件窗口"看得见但点不动"，可用 `--ozone-platform=x11` 走 XWayland 启动（代价是失去原生 Wayland 分数缩放），也可让 `node apps/desktop/scripts/linux-launch-compat.mjs <AppImage>` 判断会话类型并给出建议；给应用自身传参数时用 `--` 分隔，`--exec` 必须写在 `--` 之前。读取本地图片导致 Host 退出的问题（[#24](https://github.com/Zhou-Yujing114514/deepseek-harness-linux/issues/24)）尚未修复，属待评估项。
+   Wayland 下若插件窗口"看得见但点不动"，可用 `--ozone-platform=x11` 走 XWayland 启动（代价是失去原生 Wayland 分数缩放），也可让 `node apps/desktop/scripts/linux-launch-compat.mjs <AppImage>` 判断会话类型并给出建议；给应用自身传参数时用 `--` 分隔，`--exec` 必须写在 `--` 之前。The local-PNG `read_image` Host crash ([#24](https://github.com/Zhou-Yujing114514/deepseek-harness-linux/issues/24)) has been fixed since 0.2.1-rc.3: the Linux Host runs as a standalone Node process instead of Electron Node mode; please retest on the latest build and attach the Host log if it still crashes.
 
 ## 与上游的关系
 

@@ -70,7 +70,7 @@ pnpm --dir apps/desktop run package:linux:arm64              # ARM64：AppImage 
 |---|---|---|
 | 插件装上后加载失败或静默失灵 | 插件声明 `os: ["darwin","win32"]`、只带 macOS 原生二进制、或要求更高的 Node 版本，而现有预检只校验 `engines.dsh` 与 peer 版本 | 用下面的诊断工具提前发现 |
 | 插件窗口"看得见但点不动" | 原生 Wayland 会话下，透明 / 置顶窗口无法由应用控制层叠与输入区域 | 用下面的兼容启动参数绕过 |
-| 读取本地图片时 Host 进程退出 | `sharp` / libvips 内嵌 glib 与 Electron 加载的系统 glib 冲突，进程内解码图片触发 SIGSEGV（[#24](https://github.com/Zhou-Yujing114514/deepseek-harness-linux/issues/24)） | 尚未修复，需独立 Node 运行 Host 并调整打包，属于待评估项 |
+| 读取本地图片时 Host 进程退出 | `sharp` / libvips 内嵌 glib 与 Electron 加载的系统 glib 冲突，进程内解码图片触发 SIGSEGV（[#24](https://github.com/Zhou-Yujing114514/deepseek-harness-linux/issues/24)） | 自 0.2.1-rc.3 起 Linux Host 改为独立 Node 运行（不再走 ELECTRON_RUN_AS_NODE），请升级到最新版复测；若仍崩溃请附 Host 日志 |
 
 **先诊断，再逐个排查。** 诊断工具只读插件的 `package.json`，不加载插件代码、不修改任何文件：
 
